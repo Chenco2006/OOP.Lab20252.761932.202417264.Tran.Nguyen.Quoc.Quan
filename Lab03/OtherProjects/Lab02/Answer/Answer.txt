@@ -1,0 +1,8 @@
+Câu hỏi:
+Nếu bạn tạo một constructor để khởi tạo DVD bằng tiêu đề (title), rồi tạo một constructor khác để khởi tạo DVD bằng thể loại (category), thì Java có cho phép làm điều này không?
+
+Trả lời:
+Java không cho phép làm điều này.
+
+Giải thích:
+Vì cả hai constructor đều có cùng kiểu tham số (ví dụ: đều nhận một String), nên chúng sẽ có cùng chữ ký phương thức (method signature). Trong Java, việc overloading constructor chỉ hợp lệ khi các constructor có danh sách tham số khác nhau (khác về số lượng hoặc kiểu dữ liệu), chứ không phân biệt theo ý nghĩa (title hay category).
