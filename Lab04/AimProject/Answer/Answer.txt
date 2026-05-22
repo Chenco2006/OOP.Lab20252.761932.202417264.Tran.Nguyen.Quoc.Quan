@@ -1,0 +1,12 @@
+1. Lớp trừu tượng Media nên triển khai interface Comparable để tất cả các lớp con cụ thể của nó (DigitalVideoDisc, CompactDisc, Book) đều tự động kế thừa khả năng so sánh mặc định với nhau.
+2. Bên trong lớp Media, phương thức compareTo(Media other) nên được cài đặt cụ thể như sau
+:@Override
+public int compareTo(Media other) {
+    int titleCompare = this.title.compareToIgnoreCase(other.getTitle());
+    if (titleCompare != 0) {
+        return titleCompare;
+    }
+    return Float.compare(other.getCost(), this.getCost()); 
+}
+3. Không, Interface Comparable chỉ cho phép định nghĩa DUY NHẤT một quy tắc "sắp xếp tự nhiên" thông qua phương thức compareTo(). Để có nhiều hành vi sắp xếp linh hoạt thay đổi được trong lúc chương trình chạy (ví dụ: chọn lựa giữa Tiêu đề-sau đó-đến-Giá hoặc Giá-sau đó-đến-Tiêu đề), chúng ta bắt buộc phải sử dụng cách tiếp cận dùng interface Comparator.
+4. Bên trong phương thức compareTo() (hoặc trong một bộ Comparator cụ thể), chúng ta có thể sử dụng từ khóa instanceof để kiểm tra xem các đối tượng có phải là thực thể của lớp DigitalVideoDisc hay không. Nếu cả hai đối tượng đem so sánh đều là DVD, chúng ta sẽ áp dụng logic riêng của DVD (ví dụ: tiêu đề → thời lượng giảm dần → giá tiền). Nếu không phải, chúng ta sẽ quay về áp dụng logic sắp xếp mặc định của lớp Media.
