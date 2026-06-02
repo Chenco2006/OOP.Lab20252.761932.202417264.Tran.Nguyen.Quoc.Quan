@@ -1,0 +1,19 @@
+1. Sự khác biệt về thành phần giao diện (Components):
+- AWTAccumulator sử dụng các thành phần đồ họa nặng (Heavyweight components) 
+  được cung cấp trực tiếp bởi hệ điều hành nguồn (Platform-dependent) như:
+  Frame, Label, TextField.
+- SwingAccumulator sử dụng các thành phần đồ họa nhẹ (Lightweight components)
+  hoàn toàn bằng Java thuần, chạy độc lập không phụ thuộc hệ điều hành 
+  (Platform-independent), các lớp đều có tiền tố "J" như:
+  JFrame, JLabel, JTextField.
+
+2. Sự khác biệt về cách quản lý cửa sổ (Container & Window Management):
+- Với AWT, các thành phần component được thêm trực tiếp vào cửa sổ chính (lớp Frame). 
+  Khi nhấn nút dấu [X] ở góc trên cửa sổ, ứng dụng chỉ ẩn giao diện đi chứ luồng xử lý 
+  (Thread) vẫn chạy ngầm bên trong, bắt buộc người dùng phải tắt thủ công (Terminate) 
+  trên môi trường Eclipse IDE.
+- Với Swing, cấu trúc đồ họa phân tầng rõ rệt. Các component bắt buộc phải được nạp 
+  thông qua một thùng chứa Content Pane bằng câu lệnh "getContentPane()". Swing hỗ trợ 
+  phương thức "setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)" cho phép tự động giải 
+  phóng bộ nhớ và dập tắt hoàn toàn luồng chạy ngầm của ứng dụng ngay khi click chuột 
+  vào nút đóng [X].
